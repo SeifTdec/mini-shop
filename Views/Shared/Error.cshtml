@@ -1,0 +1,15 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<section class="empty-state">
+    <p class="eyebrow">SOMETHING WENT WRONG</p>
+    <h1>We couldn't complete that request.</h1>
+    <p>Please go back to the shop and try again.</p>
+    @if (Model.ShowRequestId)
+    {
+        <p class="request-id">Request ID: <code>@Model.RequestId</code></p>
+    }
+    <a class="button button-primary" asp-controller="Products" asp-action="Index">Return to shop</a>
+</section>

@@ -1,0 +1,84 @@
+@model ProductListViewModel
+@{
+    ViewData["Title"] = "Products";
+}
+
+<section class="hero">
+    <div>
+        <p class="eyebrow">THE GDG MINI SHOP</p>
+        <h1>Find your next <span>favorite.</span></h1>
+        <p class="hero-copy">Browse the collection, search by product name or description, and filter by category.</p>
+    </div>
+    <div class="hero-count">
+        <strong>@Model.Products.Count</strong>
+        <span>@(Model.Products.Count == 1 ? "product shown" : "products shown")</span>
+    </div>
+</section>
+
+<section class="shop-toolbar" aria-label="Search and product filters">
+    <form asp-controller="Products" asp-action="Index" method="get" class="search-form">
+        <label class="visually-hidden" for="search">Search products</label>
+        <input id="search" name="search" type="search" value="@Model.SearchTerm"
+               placeholder="Search products..." autocomplete="off" />
+        @if (!string.IsNullOrWhiteSpace(Model.SelectedCategory))
+        {
+            <input type="hidden" name="category" value="@Model.SelectedCategory" />
+        }
+        <button type="submit" class="button button-primary">Search</button>
+    </form>
+
+    <div class="category-filter">
+        <span class="filter-label">Categories</span>
+        <div class="category-list">
+            <a class="category-chip @(Model.SelectedCategory is null ? "is-active" : "")"
+               asp-controller="Products" asp-action="Index" asp-route-search="@Model.SearchTerm">All products</a>
+            @foreach (var category in Model.Categories)
+            {
+                <a class="category-chip @(string.Equals(Model.SelectedCategory, category, StringComparison.OrdinalIgnoreCase) ? "is-active" : "")"
+                   asp-controller="Products" asp-action="Index"
+                   asp-route-category="@category" asp-route-search="@Model.SearchTerm">@category</a>
+            }
+        </div>
+    </div>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(Model.SearchTerm) || !string.IsNullOrWhiteSpace(Model.SelectedCategory))
+{
+    <div class="active-filters">
+        <span>Showing filtered results</span>
+        <a asp-controller="Products" asp-action="Index">Clear all filters</a>
+    </div>
+}
+
+@if (Model.Products.Count == 0)
+{
+    <section class="empty-state">
+        <div class="empty-icon">⌕</div>
+        <h2>No products found</h2>
+        <p>Try another search term or choose a different category.</p>
+        <a class="button button-primary" asp-controller="Products" asp-action="Index">Show all products</a>
+    </section>
+}
+else
+{
+    <section class="product-grid" aria-label="Products">
+        @foreach (var product in Model.Products)
+        {
+            <article class="product-card">
+                <div class="product-art" aria-hidden="true">
+                    <span class="product-initial">@product.Name.Substring(0, 1)</span>
+                    <span class="product-art-category">@product.Category</span>
+                </div>
+                <div class="product-card-content">
+                    <p class="product-category">@product.Category</p>
+                    <h2>@product.Name</h2>
+                    <p class="product-description">@product.Description</p>
+                    <div class="product-card-footer">
+                        <strong class="price">@product.Price.ToString("N2") <span>EGP</span></strong>
+                        <a class="button button-outline" asp-controller="Products" asp-action="Details" asp-route-id="@product.Id">View details</a>
+                    </div>
+                </div>
+            </article>
+        }
+    </section>
+}

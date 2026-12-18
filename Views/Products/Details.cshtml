@@ -1,0 +1,24 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a asp-controller="Products" asp-action="Index">Products</a>
+    <span>/</span>
+    <span>@Model.Name</span>
+</nav>
+
+<section class="details-card">
+    <div class="details-art" aria-hidden="true">
+        <span>@Model.Name.Substring(0, 1)</span>
+    </div>
+    <div class="details-content">
+        <p class="eyebrow">PRODUCT DETAILS</p>
+        <span class="product-category category-badge">@Model.Category</span>
+        <h1>@Model.Name</h1>
+        <p class="details-description">@Model.Description</p>
+        <p class="details-price">@Model.Price.ToString("N2") <span>EGP</span></p>
+        <a class="button button-primary" asp-controller="Products" asp-action="Index">Back to products</a>
+    </div>
+</section>
